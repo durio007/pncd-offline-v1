@@ -4,7 +4,7 @@
    ========================================== */
 
 // Alterar este nome a cada nova publicacao de arquivos do aplicativo.
-const CACHE_NAME = 'pncd-offline-v1.0-github-v4';
+const CACHE_NAME = 'pncd-offline-v1.0-github-v6';
 
 
 const ARQUIVOS_OFFLINE = [
@@ -21,7 +21,9 @@ const ARQUIVOS_OFFLINE = [
     './imagens/logos_sus_tocantins.png',
     './imagens/icone-192.png',
     './imagens/icone-512.png',
-    './js/banco.js'
+    './js/banco.js',
+    './js/jspdf.umd.min.js',
+    './js/gerar_pdf_fad01.js'
 ];
 
 

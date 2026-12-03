@@ -508,12 +508,19 @@
     .tabela-fad01 tfoot .ultimo-imovel-fad01 td { height: 17px; font-size: 9px; padding: 1px; line-height: 1.1; }
     .tabela-fad01 tfoot { display: table-row-group; break-inside: avoid; page-break-inside: avoid; }
 }
+
+@media screen {.acoes-fad01 {display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px;position:sticky;left:0;width:fit-content;} .acoes-fad01 button {background:#1565c0;color:white;border:0;border-radius:10px;padding:12px 16px;font:bold 14px Arial;cursor:pointer;min-height:44px;} .acoes-fad01 button:disabled {opacity:.5;cursor:default;} .acoes-fad01 #salvar-pdf {background:#16803c;}}
 </style>
 </head>
 
 <body>
    
-      <main id="conteudo-impressao">
+      <nav class="acoes-fad01 nao-imprimir" aria-label="Ações do FAD 01">
+<button id="imprimir-fad" disabled type="button" onclick="window.print()">IMPRIMIR FAD 01</button>
+<button id="salvar-pdf" disabled type="button" onclick="gerarPdfFAD01()">SALVAR PDF</button>
+<button type="button" onclick="location.href='formularios.html'">VOLTAR</button>
+</nav>
+<main id="conteudo-impressao">
           <!-- CABEÇALHO INSTITUCIONAL FAD 01 -->
           <!-- PESQUISA ENTOMOLÓGICA / TRATAMENTO -->
 
@@ -830,6 +837,8 @@
       </main>
 
     <script src="js/banco.js?v=61"></script>
+<script src="js/jspdf.umd.min.js"></script>
+<script src="js/gerar_pdf_fad01.js"></script>
         <script>
             // PNCD Offline V1.0 - IMPRESSÃO FAD 01
             // Preparação das colunas dos imóveis
@@ -1106,6 +1115,8 @@
                   }
 
 
+                  document.getElementById('imprimir-fad').disabled = false;
+                  document.getElementById('salvar-pdf').disabled = typeof window.gerarPdfFAD01 !== 'function' || !window.jspdf?.jsPDF;
                   console.log(
                       "PNCD FAD 01 - Formulário:",
                       formularioId

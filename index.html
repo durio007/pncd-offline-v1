@@ -170,8 +170,9 @@
     if ("serviceWorker" in navigator) {
         window.addEventListener("load", async () => {
             try {
-                const registro =
-                    await navigator.serviceWorker.register("./sw.js");
+                const registro = await navigator.serviceWorker.register("./sw.js?v=6", {
+                    updateViaCache: "none"
+            });
 
                 console.log(
                     "PNCD Offline: Service Worker registrado.",
